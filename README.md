@@ -5,7 +5,7 @@
 
 ## 収録エリア・店舗数
 
-全31店舗 / 6エリア
+全36店舗 / 6エリア
 
 | エリア | 特徴 |
 |---|---|
@@ -26,7 +26,7 @@
 ## 技術
 
 - シングルファイルHTML（CSS・JS・画像すべてインライン）
-- [Leaflet.js](https://leafletjs.com/) + CartoDB Dark Matter
+- [Leaflet.js](https://leafletjs.com/) + OpenStreetMap 日本タイル（CSS フィルタでダーク化）
 - Google Fonts（Oswald / Barlow）
 
 ## 注意事項
