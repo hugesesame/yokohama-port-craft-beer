@@ -156,6 +156,153 @@ ul { list-style: none; }
 }
 
 /* ============================================================
+   店名検索
+   ============================================================ */
+.search-open {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px 0 16px;
+  margin-right: 4px;
+  background: var(--color-black);
+  border: none;
+  border-right: 1px solid var(--color-border);
+  color: var(--color-gold-lt);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.search-open svg,
+.search-field svg { flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.search-open:focus-visible { outline: 2px solid var(--color-gold-br); outline-offset: -3px; }
+
+html:has(.search-dialog[open]) { overflow: hidden; }
+.search-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: var(--color-black);
+  color: var(--color-white);
+  border: none;
+  color-scheme: dark;
+}
+.search-dialog[open] { display: flex; flex-direction: column; }
+.search-dialog::backdrop { background: var(--color-overlay); }
+.search-bar {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--color-gold);
+}
+.search-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 20px;
+  color: var(--color-gold);
+}
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  height: 60px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 16px; /* 16px 未満だと iOS で入力時に画面が拡大される */
+}
+.search-field input::placeholder { color: var(--color-muted2); opacity: 1; }
+.search-close {
+  padding: 0 20px;
+  background: transparent;
+  border: none;
+  color: var(--color-muted2);
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+}
+.search-close:focus-visible { outline: 2px solid var(--color-gold-br); outline-offset: -4px; }
+.search-count {
+  padding: 12px 20px 0;
+  font-size: 12px;
+  color: var(--color-muted2);
+}
+.search-results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px 32px;
+}
+.search-area {
+  padding: 22px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+.search-item {
+  display: block;
+  width: 100%;
+  padding: 11px 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-white);
+  text-align: left;
+  cursor: pointer;
+}
+.search-item-en {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+.search-item-jp {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-muted2);
+}
+.search-item:focus-visible { outline: 2px solid var(--color-gold-br); outline-offset: -2px; }
+.search-item:active .search-item-en { color: var(--color-gold-br); }
+@media (hover: hover) {
+  .search-open:hover { color: var(--color-gold-br); }
+  .search-close:hover { color: var(--color-white); }
+  .search-item:hover .search-item-en { color: var(--color-gold-br); }
+}
+.search-empty {
+  padding: 28px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--color-muted2);
+  overflow-wrap: anywhere;
+}
+.search-empty strong { display: block; color: var(--color-white); font-weight: 600; }
+@media (min-width: 768px) {
+  .search-dialog {
+    width: 560px;
+    height: 72vh;
+    margin: 10vh auto 0;
+    border: 1px solid rgba(185,150,91,0.45);
+  }
+}
+/* 検索から移動した先のカード（ほかの場所を押すと消える） */
+.shop-card { scroll-margin-top: 64px; }
+.shop-card:focus { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
+/* ============================================================
    INTRO
    ============================================================ */
 .intro {
@@ -717,6 +864,9 @@ ul { list-style: none; }
 <!-- ===================== STICKY NAV ===================== -->
 <nav class="area-nav" aria-label="エリアナビゲーション">
   <div class="area-nav-inner">
+    <button class="search-open" id="searchOpen" type="button" aria-haspopup="dialog">
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>店名検索
+    </button>
     <a href="#area-sanbasikinrin">大さん橋付近</a>
     <a href="#area-minatomirai">みなとみらい</a>
     <a href="#area-kannai">関内・馬車道</a>
@@ -2959,8 +3109,21 @@ ul { list-style: none; }
     訪問前に各店舗の公式ウェブサイト・SNS・お電話にて最新情報をご確認ください。<br>
     特にBRUNTONS（山下町）は営業状況の事前確認を強くお勧めします。
   </p>
-  <p class="footer-date">作成日: 2026年6月27日 &nbsp;|&nbsp; 最終更新: 2026年12月8日</p>
+  <p class="footer-date">作成日: 2026年6月27日 &nbsp;|&nbsp; 最終更新: 2026年12月17日</p>
 </footer>
+
+<!-- ===================== 店名検索 ===================== -->
+<dialog class="search-dialog" id="searchDialog" aria-label="店名検索">
+  <div class="search-bar">
+    <div class="search-field">
+      <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="店名（例：バテレ、りぶし）" aria-label="店名" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    </div>
+    <button class="search-close" id="searchClose" type="button">閉じる</button>
+  </div>
+  <p class="search-count" id="searchCount" role="status"></p>
+  <div class="search-results" id="searchResults"></div>
+</dialog>
 
 <!-- ===================== SCROLL TO TOP ===================== -->
 <button class="scroll-top" id="scrollTop" aria-label="ページトップへ戻る" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -3102,6 +3265,110 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-30% 0px -60% 0px' });
 sections.forEach(s => observer.observe(s));
+
+/* ============================================================
+   店名検索（店舗カードの店名から自動生成。店を足しても別データの更新は不要）
+   ============================================================ */
+(() => {
+  /* 漢字の店名・地名をひらがなでも探せるようにする読み。漢字の店を足したらここに追記 */
+  const READINGS = {
+    '里武士': 'りぶしribushi', '心の月': 'こころのつき', '金井商店': 'かないしょうてん',
+    '伊勢佐木': 'いせざき', '浦島': 'うらしま', '蒸溜所': 'じょうりゅうじょ', '酒場': 'さかば',
+    '赤レンガ': 'あかれんが', '横浜': 'よこはま', '馬車道': 'ばしゃみち', '関内': 'かんない',
+    '野毛': 'のげ', '桜木町': 'さくらぎちょう', '山下町': 'やましたちょう', '鶴屋町': 'つるやちょう',
+    '反町': 'たんまち', '鶴見': 'つるみ', '生麦': 'なまむぎ', 'TAP9': 'たっぷ9',
+  };
+
+  /* 全角/半角・大文字/小文字・カタカナ/ひらがな・記号・長音の違いを吸収 */
+  const normalize = str => str.normalize('NFKC').toLowerCase()
+    .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60))
+    .replace(/ー|[^\p{L}\p{N}]/gu, '');
+
+  const shopList = [...document.querySelectorAll('.shop-card')].map(card => {
+    const en = card.querySelector('.card-name-en').textContent.trim();
+    const jp = card.querySelector('.card-name-jp').textContent.trim();
+    let kana = en + ' ' + jp;
+    for (const [kanji, yomi] of Object.entries(READINGS)) kana = kana.replaceAll(kanji, yomi);
+    return {
+      card, en, jp,
+      area: card.closest('.section').querySelector('.section-title').textContent.trim(),
+      key: [en, jp, kana].map(normalize).join('|'),
+    };
+  });
+
+  const dialog  = document.getElementById('searchDialog');
+  const input   = document.getElementById('searchInput');
+  const count   = document.getElementById('searchCount');
+  const results = document.getElementById('searchResults');
+
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
+  };
+
+  function jumpTo(card) {
+    dialog.close();
+    card.tabIndex = -1;
+    card.addEventListener('blur', () => card.removeAttribute('tabindex'), { once: true });
+    card.focus({ preventScroll: true });
+    card.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+
+  function render() {
+    /* 空白区切りは AND。日本語入力の途中で末尾に残るローマ字（「りb」の b）は無視する */
+    const words = input.value.normalize('NFKC').split(/\s+/).map(normalize)
+      .map(w => w.replace(/([ぁ-ゖ])[a-z]{1,2}$/, '$1')).filter(Boolean);
+    const hits = shopList.filter(s => words.every(w => s.key.includes(w)));
+
+    results.replaceChildren();
+    results.scrollTop = 0;
+    count.textContent = words.length ? `${hits.length}店舗` : `全${shopList.length}店舗`;
+
+    if (!hits.length) {
+      const empty = el('p', 'search-empty', '');
+      empty.append(el('strong', '', `「${input.value.trim()}」に合う店はありません`),
+        '店名の一部だけでも探せます。英語・カタカナ・ひらがなのどれでも大丈夫です。');
+      results.append(empty);
+      return;
+    }
+    let area = '';
+    hits.forEach(s => {
+      if (s.area !== area) results.append(el('h3', 'search-area', area = s.area));
+      const item = el('button', 'search-item', '');
+      item.type = 'button';
+      item.append(el('span', 'search-item-en', s.en), el('span', 'search-item-jp', s.jp));
+      item.addEventListener('click', () => jumpTo(s.card));
+      results.append(item);
+    });
+  }
+
+  document.getElementById('searchOpen').addEventListener('click', () => {
+    input.value = '';
+    dialog.showModal();
+    render();
+    input.focus();
+  });
+  document.getElementById('searchClose').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  input.addEventListener('input', render);
+  /* 一覧を指でスクロールし始めたらキーボードを閉じる */
+  results.addEventListener('touchmove', () => input.blur(), { passive: true });
+
+  dialog.addEventListener('keydown', e => {
+    if (e.isComposing || e.keyCode === 229) return; /* 変換確定の Enter では動かさない */
+    const items = [...results.querySelectorAll('.search-item')];
+    if (e.key === 'Enter' && e.target === input && input.value.trim() && items.length) {
+      e.preventDefault();
+      items[0].click();
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const next = items.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1);
+      (next < 0 ? input : items[Math.min(next, items.length - 1)])?.focus();
+    }
+  });
+})();
 </script>
 </body>
 </html>
