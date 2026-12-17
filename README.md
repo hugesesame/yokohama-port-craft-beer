@@ -30,6 +30,14 @@
 - [Leaflet.js](https://leafletjs.com/) + OpenStreetMap 日本タイル（CSS フィルタでダーク化）
 - Google Fonts（Oswald / Barlow）
 
+## 公開前チェック
+
+```sh
+python3 scripts/check.py
+```
+
+店舗数・最終更新日・徒歩分数の食い違い、住所とピンのずれ、リンク切れなどを調べます（ファイルは書き換えません）。`--offline` を付けると、ネットを使わない項目だけを確認します。
+
 ## 注意事項
 
 掲載情報（営業時間・定休日・価格）は変更される場合があります。  
